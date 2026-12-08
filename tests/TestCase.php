@@ -9,6 +9,9 @@ use Goldnead\PreferenceCenter\Tests\Fixtures\FixtureUser;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Auth;
+
+use function Orchestra\Testbench\load_migration_paths;
+
 use Orchestra\Testbench\TestCase as OrchestraTestCase;
 use Statamic\Providers\StatamicServiceProvider;
 use Statamic\Statamic;
@@ -28,15 +31,37 @@ abstract class TestCase extends OrchestraTestCase
         // Testbench-Anwendung nie veröffentlicht wird.
         $this->withoutVite();
 
-        $this->loadMigrationsFrom(__DIR__.'/../vendor/goldnead/statamic-leadhub/database/migrations');
-        $this->loadMigrationsFrom(__DIR__.'/../vendor/goldnead/statamic-marketing/database/migrations');
-        $this->loadMigrationsFrom(__DIR__.'/../vendor/goldnead/statamic-notifications/database/migrations');
-
         // Statamic runs bootAddon() inside Statamic::booted callbacks that
         // orchestra/testbench never fires.
         $this->app->getProvider(LeadhubServiceProvider::class)?->bootAddon();
         $this->app->getProvider(ServiceProvider::class)?->bootAddon();
         $this->app->getProvider(\Goldnead\Notifications\ServiceProvider::class)?->bootAddon();
+    }
+
+    /**
+     * Die Tabellen der Schwester-Addons.
+     *
+     * Dieser Haken, nicht setUp(), mit Absicht. Testbench führt RefreshDatabase
+     * innerhalb von parent::setUp() aus; ein loadMigrationsFrom() danach sieht
+     * die Datenbank schon migriert, migriert die Pfade für diesen einen Test
+     * selbst und rollt sie im tearDown zurück. Der Rollback setzt das
+     * „migriert“-Flag von RefreshDatabase zurück, und der NÄCHSTE Test macht
+     * wieder ein komplettes migrate:fresh. Unter SQLite im Speicher fällt das
+     * nicht auf, unter MySQL sind es Sekunden je Test. Hier registrierte Pfade
+     * kommen nur zum einen migrate:fresh je Prozess dazu.
+     *
+     * load_migration_paths() statt loadMigrationsFrom(): ab dem zweiten Test
+     * ist das Flag beim Aufruf schon gesetzt, und loadMigrationsFrom() würde
+     * wieder migrieren und zurückrollen. Die Anwendung ist je Test neu, die
+     * Pfade müssen also jedes Mal eingetragen, aber nie hier ausgeführt werden.
+     */
+    protected function defineDatabaseMigrations(): void
+    {
+        load_migration_paths($this->app, [
+            __DIR__.'/../vendor/goldnead/statamic-leadhub/database/migrations',
+            __DIR__.'/../vendor/goldnead/statamic-marketing/database/migrations',
+            __DIR__.'/../vendor/goldnead/statamic-notifications/database/migrations',
+        ]);
     }
 
     protected function getPackageProviders($app): array
