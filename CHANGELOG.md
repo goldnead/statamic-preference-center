@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- `goldnead/statamic-notifications` below 1.10.1 and `goldnead/statamic-leadhub` below 2.13.1 are refused. With older versions, members saw internal notification types (assigned leads, follow-ups, assigned tasks) on their preference page.
+- `goldnead/statamic-notifications` 1.2 to 1.10.0 and `goldnead/statamic-leadhub` below 2.13.1 are refused. With older versions, members saw internal notification types (assigned leads, follow-ups, assigned tasks) on their preference page. Notifications 1.1 and older stay allowed, because 1.1 is the last release for PHP 8.2; sites on it still show those types until they move to PHP 8.3 and notifications 1.10.1.
 
 ### Upgrading
 

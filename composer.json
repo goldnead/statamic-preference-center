@@ -31,7 +31,7 @@
     "require-dev": {
         "goldnead/statamic-leadhub": "^2.13.1",
         "goldnead/statamic-marketing": "^1.8.1|^2.0",
-        "goldnead/statamic-notifications": "^1.10.1",
+        "goldnead/statamic-notifications": "^1.1",
         "goldnead/statamic-suppression": "^1.0",
         "larastan/larastan": "^2.9|^3.0",
         "laravel/pint": "^1.18",
@@ -41,7 +41,7 @@
     },
     "conflict": {
         "goldnead/statamic-leadhub": "<2.13.1",
-        "goldnead/statamic-notifications": "<1.10.1"
+        "goldnead/statamic-notifications": ">=1.2 <1.10.1"
     },
     "suggest": {
         "goldnead/statamic-marketing": "Adds the mailing-list block, and with it the token door this package's preference links use.",
