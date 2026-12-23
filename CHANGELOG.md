@@ -8,7 +8,7 @@
 
 ### Upgrading
 
-- With an older version of either addon installed, run `composer update goldnead/statamic-preference-center -W`. Neither addon is required; sites without them are not affected.
+- With an older version of either addon installed, name them in the update, otherwise Composer stays on the old release: `composer update goldnead/statamic-preference-center goldnead/statamic-notifications goldnead/statamic-leadhub -W`. A site that requires leadhub 1.x has to raise that to `^2.13.1` first. Neither addon is required; sites without them are not affected.
 
 ## 1.8.1 — 2026-11-25
 
