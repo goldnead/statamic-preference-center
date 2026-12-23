@@ -29,7 +29,7 @@
         "statamic/cms": "^6.0"
     },
     "require-dev": {
-        "goldnead/statamic-leadhub": "^1.10|^2.0",
+        "goldnead/statamic-leadhub": "^2.13.1",
         "goldnead/statamic-marketing": "^1.8.1|^2.0",
         "goldnead/statamic-notifications": "^1.10.1",
         "goldnead/statamic-suppression": "^1.0",
@@ -40,6 +40,7 @@
         "pestphp/pest-plugin-laravel": "^3.0|^4.0"
     },
     "conflict": {
+        "goldnead/statamic-leadhub": "<2.13.1",
         "goldnead/statamic-notifications": "<1.10.1"
     },
     "suggest": {

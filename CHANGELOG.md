@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `goldnead/statamic-notifications` below 1.10.1 and `goldnead/statamic-leadhub` below 2.13.1 are refused. With older versions, members saw internal notification types (assigned leads, follow-ups, assigned tasks) on their preference page.
+
+### Upgrading
+
+- With an older version of either addon installed, run `composer update goldnead/statamic-preference-center -W`. Neither addon is required; sites without them are not affected.
+
 ## 1.8.1 — 2026-11-25
 
 ### Fixed
